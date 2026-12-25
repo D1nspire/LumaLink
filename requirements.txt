@@ -1,0 +1,7 @@
+bleak>=1.0,<3
+Pillow>=11,<13
+pywebview>=6,<7
+pystray>=0.19,<1
+numpy>=2,<3
+soundcard>=0.4,<1
+mss>=10.2,<12

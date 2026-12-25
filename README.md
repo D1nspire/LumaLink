@@ -47,7 +47,7 @@ The binary is written to `outputs\release\LumaLink.exe`. Set `LUMALINK_PYTHON` t
 ## Tests
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest test_controller test_capture_guard test_color_processing test_preview -v
+.\.venv\Scripts\python.exe -m unittest test_controller test_capture_guard test_color_processing test_preview test_startup -v
 .\.venv\Scripts\python.exe lumalink.py --offline --qa --data-dir qa\native
 .\.venv\Scripts\python.exe test_capture_native.py
 ```

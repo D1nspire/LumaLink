@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+from unittest.mock import patch
 from controller import Controller
 
 
@@ -13,9 +14,10 @@ class FakeGuard:
 
 class CaptureLifecycleTests(unittest.TestCase):
     def setUp(self):
+        self.startup_patch=patch.object(Controller,'_set_startup');self.startup_patch.start()
         self.temp=tempfile.TemporaryDirectory();self.c=Controller(self.temp.name,hardware=False)
         self.guard=FakeGuard();self.c.capture_exclusion=self.guard
-    def tearDown(self):self.c.close();self.temp.cleanup()
+    def tearDown(self):self.c.close();self.temp.cleanup();self.startup_patch.stop()
     def test_enable_before_capture_and_restore_on_stop(self):
         self.assertTrue(self.c.toggle_sync());self.assertTrue(self.guard.enabled)
         epoch=self.c.capture_epoch

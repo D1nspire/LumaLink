@@ -427,7 +427,12 @@ class Controller:
     @staticmethod
     def _set_startup(enabled):
         import winreg
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,r'Software\Microsoft\Windows\CurrentVersion\Run',0,winreg.KEY_SET_VALUE) as key:
+        path=r'Software\Microsoft\Windows\CurrentVersion\Run'
+        try:key=winreg.OpenKey(winreg.HKEY_CURRENT_USER,path,0,winreg.KEY_SET_VALUE)
+        except FileNotFoundError:
+            if not enabled:return
+            key=winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER,path,0,winreg.KEY_SET_VALUE)
+        with key:
             if enabled:
                 exe=Path(sys.executable)
                 if not getattr(sys,'frozen',False):exe=exe.with_name('pythonw.exe')

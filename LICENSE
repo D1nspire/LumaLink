@@ -1,21 +1,52 @@
-MIT License
+LumaLink Personal Noncommercial License 1.0
 
-Copyright (c) 2026 LumaLink contributors
+Copyright (c) 2026 D1nspire. All rights reserved to the extent applicable.
+Author and project maintainer: D1nspire
+Project and permission requests: https://github.com/D1nspire/LumaLink/issues
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope
+These terms apply to the LumaLink code, documentation and original assets
+provided with this license, to the extent the licensor holds the relevant
+rights. Third-party components remain subject to their own licenses.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Free personal use
+You may download, run, study, copy and modify the Software without charge
+solely for your own personal, noncommercial use. You may redistribute the
+Software and modifications without charge for others' personal, noncommercial
+use, provided you comply with the attribution and notice requirements below.
 
+3. Commercial permission required
+Without prior written permission from D1nspire, you may not sell, rent,
+sublicense for a fee, or otherwise commercially exploit the Software or a
+product or service incorporating the Software or substantial portions of it,
+including modified versions. Use in a business or professional activity,
+paid services, commercial bundles, and monetized distribution require that
+permission. Charging only for packaging, access or distribution is also a
+commercial use. This license does not itself grant commercial permission.
+
+4. Attribution and redistribution
+All permitted copies and distributions of the Software or substantial
+portions must retain this license, the copyright notice, and this attribution:
+"LumaLink by D1nspire - https://github.com/D1nspire/LumaLink".
+Modified versions must clearly identify the changes and must not imply that
+D1nspire authored or endorsed them. These terms must accompany distributions;
+no additional rights to the original Software may be granted by a distributor.
+
+5. Reserved rights
+All rights not expressly granted are reserved. No trademark rights are granted.
+Nothing here restricts rights that applicable law does not allow to be restricted,
+or permissions required under GitHub's applicable hosting terms.
+
+6. No warranty; limitation of liability
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR IS NOT
+LIABLE FOR CLAIMS, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR
+ITS USE, WHETHER IN CONTRACT, TORT OR OTHERWISE.
+
+7. Earlier releases and existing permissions
+This license does not revoke permissions previously granted under MIT or
+other licenses. Earlier MIT-licensed releases and copies remain governed by
+the permissions already granted for those versions. Material obtained under
+a prior license may still be used under that license. This change is not a
+retroactive prohibition on commercial use of previously MIT-licensed material.

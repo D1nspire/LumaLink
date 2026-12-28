@@ -40,6 +40,7 @@ def wait_for(predicate,timeout=3):
 
 class EngineTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.object(Controller,'_set_startup'))
         self.temp=tempfile.TemporaryDirectory();self.c=Controller(self.temp.name,hardware=False)
         self.c.calibration=__import__('color_tools').ColorTools.load_calibration({})
         FakeClient.writes=[];FakeClient.connects=[]
@@ -52,6 +53,15 @@ class EngineTests(unittest.TestCase):
     def test_wire_packets(self):
         self.assertEqual(packet('power',False),bytes.fromhex('7e 00 04 00 00 00 00 00 ef'))
         self.assertEqual(packet('color',[1,2,255]),bytes.fromhex('7e 00 05 03 01 02 ff 00 ef'))
+    def test_missing_data_directories_and_settings_are_created(self):
+        folder=Path(self.temp.name)/'new'/'nested'
+        other=Controller(folder,hardware=False)
+        self.assertEqual(other.settings,DEFAULTS)
+        self.assertTrue(other.file.is_file())
+        other.file.unlink();folder.rmdir()
+        other.save()
+        other.close()
+        self.assertEqual(json.loads(other.file.read_text(encoding='utf-8'))['brightness'],50)
     def test_validation_and_persistence(self):
         for key,value in [('color',[256,0,0]),('brightness',True),('fps',20),('channel_order','RRR'),('auto_connect','yes')]:
             with self.assertRaises(ValueError):self.c.set(key,value)

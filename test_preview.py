@@ -23,7 +23,9 @@ class FakeCapture:
 
 
 class PreviewTests(unittest.TestCase):
-    def setUp(self):self.temp=tempfile.TemporaryDirectory();self.c=Controller(self.temp.name,hardware=False)
+    def setUp(self):
+        self.enterContext(patch.object(Controller,'_set_startup'))
+        self.temp=tempfile.TemporaryDirectory();self.c=Controller(self.temp.name,hardware=False)
     def tearDown(self):self.c.close();self.temp.cleanup()
     @patch('mss.MSS',FakeCapture)
     def test_preview_off_keeps_capture_but_stops_encoding(self):

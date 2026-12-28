@@ -14,10 +14,10 @@ class FakeGuard:
 
 class CaptureLifecycleTests(unittest.TestCase):
     def setUp(self):
-        self.startup_patch=patch.object(Controller,'_set_startup');self.startup_patch.start()
+        self.startup_mock=self.enterContext(patch.object(Controller,'_set_startup'))
         self.temp=tempfile.TemporaryDirectory();self.c=Controller(self.temp.name,hardware=False)
         self.guard=FakeGuard();self.c.capture_exclusion=self.guard
-    def tearDown(self):self.c.close();self.temp.cleanup();self.startup_patch.stop()
+    def tearDown(self):self.c.close();self.temp.cleanup()
     def test_enable_before_capture_and_restore_on_stop(self):
         self.assertTrue(self.c.toggle_sync());self.assertTrue(self.guard.enabled)
         epoch=self.c.capture_epoch
@@ -33,6 +33,20 @@ class CaptureLifecycleTests(unittest.TestCase):
             self.assertFalse(self.c.sync);self.assertFalse(self.guard.enabled)
     def test_close_releases_exclusion(self):
         self.c.toggle_sync();self.c.close();self.assertFalse(self.guard.enabled)
+    def test_reset_disables_startup_and_persists_defaults(self):
+        self.c.set('startup',True)
+        self.c.settings.update(device_address='11:22:33:44:55:66',device_name='Test strip')
+        self.c.set('brightness',12);self.c.set('color',[1,2,3]);self.c.toggle_sync()
+        self.startup_mock.reset_mock()
+        self.assertTrue(self.c.reset())
+        self.startup_mock.assert_called_once_with(False)
+        self.assertFalse(self.c.sync);self.assertFalse(self.guard.enabled)
+        self.assertFalse(self.c.settings['startup'])
+        self.assertEqual(self.c.settings['brightness'],50)
+        self.assertEqual(self.c.settings['device_address'],'11:22:33:44:55:66')
+        other=Controller(self.temp.name,hardware=False)
+        other.close()
+        self.assertEqual(other.settings,self.c.settings)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

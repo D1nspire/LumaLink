@@ -428,10 +428,11 @@ class Controller:
     def _set_startup(enabled):
         import winreg
         path=r'Software\Microsoft\Windows\CurrentVersion\Run'
-        try:key=winreg.OpenKey(winreg.HKEY_CURRENT_USER,path,0,winreg.KEY_SET_VALUE)
-        except FileNotFoundError:
-            if not enabled:return
+        if enabled:
             key=winreg.CreateKeyEx(winreg.HKEY_CURRENT_USER,path,0,winreg.KEY_SET_VALUE)
+        else:
+            try:key=winreg.OpenKey(winreg.HKEY_CURRENT_USER,path,0,winreg.KEY_SET_VALUE)
+            except FileNotFoundError:return
         with key:
             if enabled:
                 exe=Path(sys.executable)
